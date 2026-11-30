@@ -1,16 +1,1 @@
-{
-  "schemaVersion": 2,
-  "sources": [
-    {
-      "id": "album-jdNmRw5qLCMfMEfk7",
-      "title": "Álbum Google Fotos — referência inicial",
-      "provider": "google-photos",
-      "url": "https://photos.app.goo.gl/jdNmRw5qLCMfMEfk7",
-      "status": "reference-only",
-      "enumerated": false,
-      "note": "Link registrado como referência. A listagem automática dos itens não é suportada pela API Picker."
-    }
-  ],
-  "items": [],
-  "notice": "Nenhuma foto ou vídeo foi extraído automaticamente. Importe metadados autorizados para catalogação."
-}
+__CATALOG_PLACEHOLDER__
