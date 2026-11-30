@@ -38,7 +38,16 @@
       "duration": "1:33:30",
       "source": "google-photos-album-preview",
       "description": "Título e duração identificados na captura enviada. Abra o álbum original para acessar o item."
+    },
+    {
+      "id": "elvira-a-rainha-das-trevas",
+      "title": "Elvira — A Rainha das Trevas",
+      "type": "video",
+      "url": "https://photos.app.goo.gl/jdNmRw5qLCMfMEfk7",
+      "duration": "1:36:16",
+      "source": "google-photos-album-preview",
+      "description": "Título e duração identificados na parte visível da captura enviada. Abra o álbum original para acessar o item."
     }
   ],
-  "notice": "Prévia inicial de 3 vídeos identificados na captura. Os cards abrem o álbum original; não são links diretos de reprodução."
+  "notice": "Prévia inicial de 4 vídeos identificados na captura. Os cards abrem o álbum original; não são links diretos de reprodução."
 }
