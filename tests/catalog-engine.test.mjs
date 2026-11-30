@@ -11,9 +11,10 @@ test("registra somente links HTTPS de Google Fotos", () => {
 });
 
 test("normaliza item e rejeita URL insegura", () => {
-  const item = normalizeCatalogItem({ title: "Vídeo 01", type: "video", url: "https://media.example/video.mp4" });
+  const item = normalizeCatalogItem({ title: "Vídeo 01", type: "video", url: "https://media.example/video.mp4", duration: "1:23:45" });
   assert.equal(item.title, "Vídeo 01");
   assert.equal(item.type, "video");
+  assert.equal(item.duration, "1:23:45");
   assert.throws(() => normalizeCatalogItem({ title: "Inválido", url: "javascript:alert(1)" }));
 });
 
