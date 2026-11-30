@@ -9,8 +9,232 @@
       "status": "reference-only",
       "enumerated": false,
       "note": "Referência externa fornecida pelo proprietário."
+    },
+    {
+      "id": "collection-jason-bourne",
+      "title": "Jason Bourne",
+      "provider": "google-photos",
+      "url": "https://photos.app.goo.gl/yKLQnBBZzo6XUjmu9",
+      "status": "reference-only",
+      "enumerated": false,
+      "description": "Coleção compartilhada no Google Fotos.",
+      "theme": {
+        "color": "#a9bbff",
+        "tag": "DOSSIÊ · IDENTIDADE",
+        "symbol": "◎"
+      }
+    },
+    {
+      "id": "collection-transformers",
+      "title": "Transformers",
+      "provider": "google-photos",
+      "url": "https://photos.app.goo.gl/93grXfFKsykvqzQa6",
+      "status": "reference-only",
+      "enumerated": false,
+      "description": "Coleção compartilhada no Google Fotos.",
+      "theme": {
+        "color": "#8bbcff",
+        "tag": "ENGRENAGENS · ENERGIA",
+        "symbol": "✦"
+      }
+    },
+    {
+      "id": "collection-carga-explosiva",
+      "title": "Carga Explosiva",
+      "provider": "google-photos",
+      "url": "https://photos.app.goo.gl/4A8xGNg6uY7kv2Bc9",
+      "status": "reference-only",
+      "enumerated": false,
+      "description": "Coleção compartilhada no Google Fotos.",
+      "theme": {
+        "color": "#9dc7ff",
+        "tag": "VELOCIDADE · ROTA",
+        "symbol": "➤"
+      }
+    },
+    {
+      "id": "collection-duro-de-matar",
+      "title": "Duro de Matar",
+      "provider": "google-photos",
+      "url": "https://photos.app.goo.gl/53QZugJtyJoueXnu7",
+      "status": "reference-only",
+      "enumerated": false,
+      "description": "Coleção compartilhada no Google Fotos.",
+      "theme": {
+        "color": "#a6b8ff",
+        "tag": "CIDADE · AÇÃO",
+        "symbol": "⌖"
+      }
+    },
+    {
+      "id": "collection-riddick",
+      "title": "Riddick",
+      "provider": "google-photos",
+      "url": "https://photos.app.goo.gl/Drr67ukUgzBPiyjm8",
+      "status": "reference-only",
+      "enumerated": false,
+      "description": "Coleção compartilhada no Google Fotos.",
+      "theme": {
+        "color": "#b0c4ff",
+        "tag": "PLANETA · SOMBRAS",
+        "symbol": "◐"
+      }
+    },
+    {
+      "id": "collection-busca-implacavel",
+      "title": "Busca Implacável",
+      "provider": "google-photos",
+      "url": "https://photos.app.goo.gl/Fnpa7UUseLQV15LF7",
+      "status": "reference-only",
+      "enumerated": false,
+      "description": "Coleção compartilhada no Google Fotos.",
+      "theme": {
+        "color": "#9dbaff",
+        "tag": "BUSCA · JORNADA",
+        "symbol": "⌁"
+      }
+    },
+    {
+      "id": "collection-tropas-estelares",
+      "title": "Tropas Estelares",
+      "provider": "google-photos",
+      "url": "https://photos.app.goo.gl/Wn7F7zCMQ7zCvyVs5",
+      "status": "reference-only",
+      "enumerated": false,
+      "description": "Coleção compartilhada no Google Fotos.",
+      "theme": {
+        "color": "#9ecbff",
+        "tag": "ESPAÇO · MISSÃO",
+        "symbol": "✧"
+      }
+    },
+    {
+      "id": "collection-thor",
+      "title": "Thor",
+      "provider": "google-photos",
+      "url": "https://photos.app.goo.gl/ePVuDqru9uaDdWJK7",
+      "status": "reference-only",
+      "enumerated": false,
+      "description": "Coleção compartilhada no Google Fotos.",
+      "theme": {
+        "color": "#b5c6ff",
+        "tag": "TROVÃO · MITOLOGIA",
+        "symbol": "ϟ"
+      }
+    },
+    {
+      "id": "collection-robocop",
+      "title": "RoboCop",
+      "provider": "google-photos",
+      "url": "https://photos.app.goo.gl/WzaCHgUz7AaWWv3n8",
+      "status": "reference-only",
+      "enumerated": false,
+      "description": "Coleção compartilhada no Google Fotos.",
+      "theme": {
+        "color": "#a9c5ff",
+        "tag": "FUTURO · JUSTIÇA",
+        "symbol": "◉"
+      }
+    },
+    {
+      "id": "collection-rambo",
+      "title": "Rambo",
+      "provider": "google-photos",
+      "url": "https://photos.app.goo.gl/8gpab76FEAUwQyYu8",
+      "status": "reference-only",
+      "enumerated": false,
+      "description": "Coleção compartilhada no Google Fotos.",
+      "theme": {
+        "color": "#9db8ff",
+        "tag": "SELVA · SOBREVIVÊNCIA",
+        "symbol": "✣"
+      }
+    },
+    {
+      "id": "collection-um-drink-no-inferno",
+      "title": "Um Drink no Inferno",
+      "provider": "google-photos",
+      "url": "https://photos.app.goo.gl/eEyaeFx9noRWHUHs8",
+      "status": "reference-only",
+      "enumerated": false,
+      "description": "Coleção compartilhada no Google Fotos.",
+      "theme": {
+        "color": "#b5a8ff",
+        "tag": "NOITE · DESERTO",
+        "symbol": "☾"
+      }
+    },
+    {
+      "id": "collection-capitao-america",
+      "title": "Capitão América",
+      "provider": "google-photos",
+      "url": "https://photos.app.goo.gl/gPYyq51CpZqYAKvN6",
+      "status": "reference-only",
+      "enumerated": false,
+      "description": "Coleção compartilhada no Google Fotos.",
+      "theme": {
+        "color": "#a9c6ff",
+        "tag": "ESCUDO · CORAGEM",
+        "symbol": "★"
+      }
+    },
+    {
+      "id": "collection-mad-max",
+      "title": "Mad Max",
+      "provider": "google-photos",
+      "url": "https://photos.app.goo.gl/88nQZhtu7v3ZWbNe6",
+      "status": "reference-only",
+      "enumerated": false,
+      "description": "Coleção compartilhada no Google Fotos.",
+      "theme": {
+        "color": "#b4c6ff",
+        "tag": "ESTRADA · DESERTO",
+        "symbol": "〰"
+      }
+    },
+    {
+      "id": "collection-um-principe-em-nova-york",
+      "title": "Um Príncipe em Nova York",
+      "provider": "google-photos",
+      "url": "https://photos.app.goo.gl/B9rGnN1cz9MTfWKp9",
+      "status": "reference-only",
+      "enumerated": false,
+      "description": "Coleção compartilhada no Google Fotos.",
+      "theme": {
+        "color": "#b7c5ff",
+        "tag": "REALEZA · CIDADE",
+        "symbol": "♛"
+      }
+    },
+    {
+      "id": "collection-exterminador-do-futuro",
+      "title": "O Exterminador do Futuro",
+      "provider": "google-photos",
+      "url": "https://photos.app.goo.gl/spkrpX2uoqgtTK6C6",
+      "status": "reference-only",
+      "enumerated": false,
+      "description": "Coleção compartilhada no Google Fotos.",
+      "theme": {
+        "color": "#9ebdff",
+        "tag": "TEMPO · TECNOLOGIA",
+        "symbol": "◷"
+      }
+    },
+    {
+      "id": "collection-um-tira-da-pesada",
+      "title": "Um Tira da Pesada",
+      "provider": "google-photos",
+      "url": "https://photos.app.goo.gl/ji9Fds7YRUz7AEja6",
+      "status": "reference-only",
+      "enumerated": false,
+      "description": "Coleção compartilhada no Google Fotos.",
+      "theme": {
+        "color": "#a9bbff",
+        "tag": "DETETIVE · CIDADE",
+        "symbol": "✪"
+      }
     }
   ],
   "items": [],
-  "notice": "A interface exibe somente bibliotecas com URL de acesso real. Títulos sem links individuais foram removidos para evitar cards que apenas repetem o link geral do álbum."
+  "notice": "OIO organiza os links das coleções compartilhadas. Os vídeos permanecem hospedados no Google Fotos."
 }
