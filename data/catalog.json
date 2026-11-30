@@ -1,1 +1,44 @@
-__CATALOG_PLACEHOLDER__
+{
+  "schemaVersion": 2,
+  "sources": [
+    {
+      "id": "album-jdNmRw5qLCMfMEfk7",
+      "title": "Álbum Google Fotos — biblioteca de filmes",
+      "provider": "google-photos",
+      "url": "https://photos.app.goo.gl/jdNmRw5qLCMfMEfk7",
+      "status": "reference-only",
+      "enumerated": false,
+      "note": "Referência externa fornecida pelo proprietário."
+    }
+  ],
+  "items": [
+    {
+      "id": "boy-erased",
+      "title": "Boy Erased — Uma Verdade Anulada",
+      "type": "video",
+      "url": "https://photos.app.goo.gl/jdNmRw5qLCMfMEfk7",
+      "duration": "1:54:46",
+      "source": "google-photos-album-preview",
+      "description": "Título e duração identificados na captura enviada. Abra o álbum original para acessar o item."
+    },
+    {
+      "id": "cara-cade-meu-carro",
+      "title": "Cara Cadê Meu Carro?",
+      "type": "video",
+      "url": "https://photos.app.goo.gl/jdNmRw5qLCMfMEfk7",
+      "duration": "1:23:04",
+      "source": "google-photos-album-preview",
+      "description": "Título e duração identificados na captura enviada. Abra o álbum original para acessar o item."
+    },
+    {
+      "id": "quem-e-essa-garota",
+      "title": "Quem É Essa Garota?",
+      "type": "video",
+      "url": "https://photos.app.goo.gl/jdNmRw5qLCMfMEfk7",
+      "duration": "1:33:30",
+      "source": "google-photos-album-preview",
+      "description": "Título e duração identificados na captura enviada. Abra o álbum original para acessar o item."
+    }
+  ],
+  "notice": "Prévia inicial de 3 vídeos identificados na captura. Os cards abrem o álbum original; não são links diretos de reprodução."
+}
