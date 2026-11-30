@@ -1,8 +1,16 @@
 {
-  "schemaVersion": 1,
-  "source": "google-photos-picker",
-  "albumUrl": "https://photos.app.goo.gl/jdNmRw5qLCMfMEfk7",
-  "status": "not-imported",
+  "schemaVersion": 2,
+  "sources": [
+    {
+      "id": "album-jdNmRw5qLCMfMEfk7",
+      "title": "Álbum Google Fotos — referência inicial",
+      "provider": "google-photos",
+      "url": "https://photos.app.goo.gl/jdNmRw5qLCMfMEfk7",
+      "status": "reference-only",
+      "enumerated": false,
+      "note": "Link registrado como referência. A listagem automática dos itens não é suportada pela API Picker."
+    }
+  ],
   "items": [],
-  "notice": "Nenhum item foi importado. A URL compartilhada do álbum não pode ser enumerada pela API Picker; os itens precisam ser selecionados em uma sessão autorizada."
+  "notice": "Nenhuma foto ou vídeo foi extraído automaticamente. Importe metadados autorizados para catalogação."
 }
