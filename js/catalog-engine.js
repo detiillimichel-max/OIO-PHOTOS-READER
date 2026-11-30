@@ -54,6 +54,7 @@ export function normalizeCatalogItem(raw) {
     description: cleanText(raw.description, 500) || null,
     mimeType: cleanText(raw.mimeType, 120) || null,
     thumbnailUrl: raw.thumbnailUrl ? requireHttpsUrl(raw.thumbnailUrl) : null,
+    duration: cleanText(raw.duration, 20) || null,
     source: cleanText(raw.source, 80) || "imported",
     addedAt: new Date().toISOString()
   };
