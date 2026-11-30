@@ -6,38 +6,7 @@
   <meta name="theme-color" content="#10131a">
   <meta name="description" content="Sua biblioteca de filmes no OIO Photos Reader.">
   <title>OIO Photos Reader</title>
-  <style>
-    :root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#10131a;color:#f4f6fb}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:#10131a}
-    .wrap{width:min(100% - 32px,960px);margin:0 auto;padding:28px 0 48px}
-    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
-    .brand{display:flex;align-items:center;gap:12px;min-width:0}
-    .brand-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#28334b;color:#b8c8ff;flex:none}
-    .brand-icon svg{width:23px;height:23px}
-    .eyebrow{margin:0 0 2px;color:#a9b7d7;font-size:.72rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
-    h1{font-size:1.35rem;line-height:1.2;margin:0}
-    .open-album{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border-radius:12px;background:#8199ff;color:#091020;text-decoration:none;font-weight:750;white-space:nowrap}
-    .open-album svg{width:17px;height:17px}
-    .intro{margin:0 0 20px;color:#aeb8c9;font-size:.96rem;line-height:1.55}
-    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
-    h2{font-size:1.08rem;margin:0}
-    .count{color:#aebce4;background:#242e41;padding:6px 10px;border-radius:99px;font-size:.8rem;font-weight:700}
-    .catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-    .movie{overflow:hidden;border:1px solid #303b4e;border-radius:16px;background:#1b222e;min-width:0}
-    .art{height:112px;display:grid;place-items:center;background:linear-gradient(140deg,#303c56,#1b222e 78%);color:#b8c8ff}
-    .art svg{width:34px;height:34px;opacity:.9}
-    .details{padding:13px}
-    .details h3{font-size:.98rem;line-height:1.35;margin:0 0 8px;min-height:2.7em}
-    .meta{font-size:.83rem;color:#aeb8c9;margin:0 0 12px}
-    .duration{color:#f4f6fb;font-variant-numeric:tabular-nums}
-    .movie-link{display:inline-flex;align-items:center;gap:6px;color:#b7c8ff;text-decoration:none;font-size:.88rem;font-weight:650}
-    .movie-link svg{width:15px;height:15px}
-    .empty{padding:24px;border:1px dashed #3b465b;border-radius:14px;color:#aeb8c9;text-align:center;grid-column:1/-1}
-    footer{margin-top:22px;color:#7f8a9d;font-size:.78rem;line-height:1.5}
-    @media(min-width:700px){.wrap{padding-top:40px}.catalog{grid-template-columns:repeat(4,minmax(0,1fr))}.art{height:145px}.details{padding:15px}}
-    @media(max-width:390px){.wrap{width:min(100% - 24px,960px)}header{align-items:flex-start;flex-direction:column}.open-album{width:100%;justify-content:center}.catalog{gap:10px}.details{padding:11px}.details h3{font-size:.9rem}}
-  </style>
+  <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
   <main class="wrap">
@@ -48,10 +17,12 @@
         </div>
         <div><p class="eyebrow">OIO MEDIA</p><h1>Minha biblioteca</h1></div>
       </div>
-      <a id="openAlbum" class="open-album" href="https://photos.app.goo.gl/jdNmRw5qLCMfMEfk7" target="_blank" rel="noopener noreferrer">
-        Abrir Google Fotos
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-      </a>
+      <nav id="libraryLinks" class="library-links" aria-label="Bibliotecas Google Fotos">
+        <a class="open-album" href="https://photos.app.goo.gl/jdNmRw5qLCMfMEfk7" target="_blank" rel="noopener noreferrer">
+          <span class="button-label">Abrir Google Fotos</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </nav>
     </header>
 
     <p class="intro">Filmes identificados no seu álbum. Escolha um título para abrir a biblioteca original no Google Fotos.</p>
@@ -74,7 +45,7 @@
     const FALLBACK_ALBUM = "https://photos.app.goo.gl/jdNmRw5qLCMfMEfk7";
     const catalog = document.getElementById("catalog");
     const count = document.getElementById("itemCount");
-    const openAlbum = document.getElementById("openAlbum");
+    const libraryLinks = document.getElementById("libraryLinks");
     const filmIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m-4 6h4m10-6h4m-4 6h4"/></svg>';
     const externalIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
 
@@ -108,7 +79,7 @@
       }
       const link = document.createElement("a");
       link.className = "movie-link";
-      link.href = albumUrl;
+      link.href = (item.url && /^https:\/\//i.test(item.url)) ? item.url : albumUrl;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.append("Abrir no Google Fotos ");
@@ -123,9 +94,22 @@
         const response = await fetch(CATALOG_URL, { cache: "no-store" });
         if (!response.ok) throw new Error("Não foi possível carregar o catálogo.");
         const data = await response.json();
-        const source = (data.sources || []).find((entry) => entry.provider === "google-photos");
-        const albumUrl = source?.url || FALLBACK_ALBUM;
-        openAlbum.href = albumUrl;
+        const sources = (data.sources || []).filter((entry) => entry && entry.provider === "google-photos" && /^https:\/\//i.test(entry.url || ""));
+        const albumUrl = sources[0]?.url || FALLBACK_ALBUM;
+        libraryLinks.replaceChildren();
+        (sources.length ? sources : [{ url: FALLBACK_ALBUM, title: "Biblioteca principal" }]).forEach((source, index) => {
+          const button = document.createElement("a");
+          button.className = "open-album" + (index ? " open-album-secondary" : "");
+          button.href = source.url;
+          button.target = "_blank";
+          button.rel = "noopener noreferrer";
+          const label = document.createElement("span");
+          label.className = "button-label";
+          label.textContent = index === 0 ? "Abrir Google Fotos" : (source.buttonLabel || "Abrir outra biblioteca");
+          button.append(label);
+          button.insertAdjacentHTML("beforeend", externalIcon);
+          libraryLinks.append(button);
+        });
         const items = (data.items || []).filter((item) => item && item.title);
         count.textContent = items.length + (items.length === 1 ? " título" : " títulos");
         catalog.replaceChildren();
