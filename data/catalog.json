@@ -11,43 +11,6 @@
       "note": "Referência externa fornecida pelo proprietário."
     }
   ],
-  "items": [
-    {
-      "id": "boy-erased",
-      "title": "Boy Erased — Uma Verdade Anulada",
-      "type": "video",
-      "url": "https://photos.app.goo.gl/jdNmRw5qLCMfMEfk7",
-      "duration": "1:54:46",
-      "source": "google-photos-album-preview",
-      "description": "Título e duração identificados na captura enviada. Abra o álbum original para acessar o item."
-    },
-    {
-      "id": "cara-cade-meu-carro",
-      "title": "Cara Cadê Meu Carro?",
-      "type": "video",
-      "url": "https://photos.app.goo.gl/jdNmRw5qLCMfMEfk7",
-      "duration": "1:23:04",
-      "source": "google-photos-album-preview",
-      "description": "Título e duração identificados na captura enviada. Abra o álbum original para acessar o item."
-    },
-    {
-      "id": "quem-e-essa-garota",
-      "title": "Quem É Essa Garota?",
-      "type": "video",
-      "url": "https://photos.app.goo.gl/jdNmRw5qLCMfMEfk7",
-      "duration": "1:33:30",
-      "source": "google-photos-album-preview",
-      "description": "Título e duração identificados na captura enviada. Abra o álbum original para acessar o item."
-    },
-    {
-      "id": "elvira-a-rainha-das-trevas",
-      "title": "Elvira — A Rainha das Trevas",
-      "type": "video",
-      "url": "https://photos.app.goo.gl/jdNmRw5qLCMfMEfk7",
-      "duration": "1:36:16",
-      "source": "google-photos-album-preview",
-      "description": "Título e duração identificados na parte visível da captura enviada. Abra o álbum original para acessar o item."
-    }
-  ],
-  "notice": "Prévia inicial de 4 vídeos identificados na captura. Os cards abrem o álbum original; não são links diretos de reprodução."
+  "items": [],
+  "notice": "A interface exibe somente bibliotecas com URL de acesso real. Títulos sem links individuais foram removidos para evitar cards que apenas repetem o link geral do álbum."
 }
