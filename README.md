@@ -49,7 +49,7 @@ Este motor não faz scraping da interface do Google Fotos, não usa endpoints in
 
 ## Persistência
 
-A aplicação atual é estática: fontes e itens são guardados no `localStorage` do navegador e podem ser exportados em JSON. O catálogo inicial inclui três cards de prévia identificados na captura fornecida; eles abrem o álbum original, não um arquivo de vídeo direto. Miniaturas adicionais podem ser informadas por `thumbnailUrl` HTTPS. Ela não grava automaticamente no GitHub nem num banco remoto. Uma integração de gravação remota exige endpoint/backend autenticado; nunca coloque chaves secretas no JavaScript público.
+A aplicação atual é estática: fontes e itens são guardados no `localStorage` do navegador e podem ser exportados em JSON. O catálogo inicial inclui quatro cards de prévia identificados na captura fornecida; eles abrem o álbum original, não um arquivo de vídeo direto. Miniaturas adicionais podem ser informadas por `thumbnailUrl` HTTPS. Ela não grava automaticamente no GitHub nem num banco remoto. Uma integração de gravação remota exige endpoint/backend autenticado; nunca coloque chaves secretas no JavaScript público.
 
 ## Estrutura
 
