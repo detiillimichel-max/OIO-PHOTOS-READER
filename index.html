@@ -19,6 +19,9 @@
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
     .item{background:#202734;border:1px solid #394457;border-radius:12px;padding:13px;min-width:0}
     .item h3{margin:0 0 7px;font-size:1rem;overflow-wrap:anywhere}.item p{margin:5px 0;color:#b4bdcc;font-size:.88rem}
+    .media-card{padding:10px;overflow:hidden}.poster{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:9px;background:#151a23}
+    .poster-placeholder{display:grid;place-items:center;color:#aebce4;font-weight:800;letter-spacing:.12em;background:linear-gradient(145deg,#303b56,#151a23 70%)}
+    .media-details{padding:10px 3px 3px}.media-details h3{line-height:1.3;min-height:2.5em}.duration{font-variant-numeric:tabular-nums;color:#f4f6fb}
     .pill{display:inline-block;border-radius:99px;padding:4px 9px;background:#263b35;color:#9be4c1;font-size:.75rem}
     .small{font-size:.82rem}.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
     code{overflow-wrap:anywhere;color:#c4d0ff}a{color:#a9bdff;overflow-wrap:anywhere}
@@ -100,17 +103,19 @@
 
     async function loadState() {
       try {
+        const response = await fetch("./data/catalog.json", { cache: "no-store" });
+        const catalog = response.ok ? await response.json() : { sources: [], items: [] };
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        if (saved && Array.isArray(saved.sources) && Array.isArray(saved.items)) {
-          state = saved;
-        } else {
-          const response = await fetch("./data/catalog.json", { cache: "no-store" });
-          if (response.ok) {
-            const catalog = await response.json();
-            if (Array.isArray(catalog.sources) && Array.isArray(catalog.items)) state = catalog;
-          }
-        }
-      } catch { /* usa catálogo vazio seguro se armazenamento ou catálogo falhar */ }
+        const savedSources = Array.isArray(saved?.sources) ? saved.sources : [];
+        const savedItems = Array.isArray(saved?.items) ? saved.items : [];
+        const sourceIds = new Set(catalog.sources.map((item) => item.id));
+        const itemIds = new Set(catalog.items.map((item) => item.id));
+        state = {
+          schemaVersion: 2,
+          sources: [...catalog.sources, ...savedSources.filter((item) => !sourceIds.has(item.id))],
+          items: [...catalog.items, ...savedItems.filter((item) => !itemIds.has(item.id))]
+        };
+      } catch { /* mantém catálogo vazio seguro se arquivo ou armazenamento falhar */ }
       render();
     }
     function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); render(); }
@@ -127,11 +132,32 @@
       }
       $("catalogItems").replaceChildren();
       for (const item of state.items) {
-        const card = document.createElement("article"); card.className = "item";
+        const card = document.createElement("article"); card.className = "item media-card";
+        if (item.thumbnailUrl) {
+          const image = document.createElement("img");
+          image.className = "poster";
+          image.src = item.thumbnailUrl;
+          image.alt = "Capa de " + item.title;
+          image.loading = "lazy";
+          card.append(image);
+        } else {
+          const placeholder = document.createElement("div");
+          placeholder.className = "poster poster-placeholder";
+          placeholder.textContent = item.type === "video" ? "▶ VÍDEO" : "OIO MEDIA";
+          placeholder.setAttribute("aria-hidden", "true");
+          card.append(placeholder);
+        }
+        const details = document.createElement("div"); details.className = "media-details";
         const title = document.createElement("h3"); title.textContent = item.title;
-        const meta = document.createElement("p"); meta.textContent = item.type + " · " + item.source;
-        const link = document.createElement("a"); link.href = item.url; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "Abrir referência";
-        card.append(title, meta, link); $("catalogItems").append(card);
+        const meta = document.createElement("p"); meta.textContent = item.type === "video" ? "Vídeo" : item.type;
+        if (item.duration) {
+          const duration = document.createElement("span"); duration.className = "duration";
+          duration.textContent = item.duration; meta.append(" · ", duration);
+        }
+        const link = document.createElement("a"); link.href = item.url; link.target = "_blank"; link.rel = "noopener noreferrer";
+        link.textContent = item.source === "google-photos-album-preview" ? "Abrir no Google Fotos" : "Abrir referência";
+        details.append(title, meta, link);
+        card.append(details); $("catalogItems").append(card);
       }
       $("itemCount").textContent = state.items.length + (state.items.length === 1 ? " item" : " itens");
     }
