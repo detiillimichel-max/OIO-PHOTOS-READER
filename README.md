@@ -6,6 +6,7 @@ Motor independente para registrar links de álbuns, normalizar metadados autoriz
 
 - Registra o link público do álbum Google Fotos fornecido como referência externa.
 - Mostra o álbum no aplicativo e oferece abertura do link original.
+- Exibe cards de catálogo com título, tipo, duração e miniatura HTTPS opcional.
 - Permite cadastrar itens individualmente com título, tipo e URL HTTPS.
 - Importa lotes de metadados por manifesto JSON.
 - Normaliza títulos, tipos, descrições e links.
@@ -36,6 +37,8 @@ Este motor não faz scraping da interface do Google Fotos, não usa endpoints in
       "title": "Vídeo 01",
       "type": "video",
       "url": "https://media.example/video.mp4",
+      "thumbnailUrl": "https://media.example/capa.jpg",
+      "duration": "1:23:45",
       "description": "Descrição opcional"
     }
   ]
@@ -46,7 +49,7 @@ Este motor não faz scraping da interface do Google Fotos, não usa endpoints in
 
 ## Persistência
 
-A aplicação atual é estática: fontes e itens são guardados no `localStorage` do navegador e podem ser exportados em JSON. Ela não grava automaticamente no GitHub nem num banco remoto. Uma integração de gravação remota exige endpoint/backend autenticado; nunca coloque chaves secretas no JavaScript público.
+A aplicação atual é estática: fontes e itens são guardados no `localStorage` do navegador e podem ser exportados em JSON. O catálogo inicial inclui três cards de prévia identificados na captura fornecida; eles abrem o álbum original, não um arquivo de vídeo direto. Miniaturas adicionais podem ser informadas por `thumbnailUrl` HTTPS. Ela não grava automaticamente no GitHub nem num banco remoto. Uma integração de gravação remota exige endpoint/backend autenticado; nunca coloque chaves secretas no JavaScript público.
 
 ## Estrutura
 
