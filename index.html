@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0e15"><meta name="description" content="Acesse suas bibliotecas de mídia pelo OIO Media.">
 <title>OIO Media — Biblioteca</title>
-<link rel="stylesheet" href="/OIO-PHOTOS-READER/css/style.css?v=20261130-2">
+<link rel="stylesheet" href="/OIO-PHOTOS-READER/css/style.css?v=20261130-5">
 <style>
 /* Fallback crítico: mantém o layout correto mesmo se a folha externa demorar a carregar. */
 *{box-sizing:border-box}html{background:#0b0e15;color-scheme:dark}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 5%,rgba(75,99,166,.19),transparent 34rem),#0b0e15;color:#f3f5fc;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -15,6 +15,17 @@
 ..library-card{grid-template-columns:138px minmax(0,1fr)}}
 @media(max-width:700px){.library-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.library-card{border-radius:16px}.library-content{padding:11px 12px 13px}.library-content h3{font-size:.92rem}.collection-section{padding-top:28px}}
 .reel-art-link{display:grid;color:inherit;text-decoration:none;cursor:pointer;outline-offset:8px}.reel-art-link .reel-play{transition:transform .22s ease,box-shadow .22s ease}.reel-art-link:hover .reel-play,.reel-art-link:focus-visible .reel-play{transform:scale(1.12);box-shadow:0 0 0 17px #a6b8ff24,0 14px 36px #0009}.reel-art-link:active .reel-play{transform:scale(.96)}.collection-section[hidden]{display:none!important}
+
+/* OIO CLASSIC — carrossel de coleções: um card grande por vez */
+.library-grid{display:flex!important;gap:18px!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scroll-behavior:smooth!important;overscroll-behavior-x:contain;padding:4px 2px 18px!important;scrollbar-width:thin;scrollbar-color:#7189c8 #111827}
+.library-card{display:flex!important;flex:0 0 100%!important;width:100%!important;min-width:100%!important;max-width:100%!important;flex-direction:column!important;scroll-snap-align:start!important;scroll-snap-stop:always!important;border-radius:22px!important}
+.library-visual{width:100%!important;aspect-ratio:1/1!important;min-height:0!important;flex:none!important}
+.library-content{padding:18px 20px 21px!important}
+.library-content h3{font-size:clamp(1.2rem,4vw,1.65rem)!important;line-height:1.25!important}
+.library-card:focus-visible{outline:3px solid #a9bbff;outline-offset:4px}
+@media(min-width:700px){.library-grid{gap:22px!important}.library-card{flex-basis:min(100%,760px)!important;min-width:min(100%,760px)!important;max-width:min(100%,760px)!important}.library-grid{justify-content:center}}
+@media(max-width:560px){.library-grid{gap:14px!important;padding-bottom:14px!important}.library-card{border-radius:20px!important}.library-content{padding:15px 16px 18px!important}.library-content h3{font-size:1.22rem!important}}
+
 </style>
 </head><body><main class="shell">
 <header class="topbar"><a class="brand" href="./" aria-label="OIO Media início"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="5" y="8" width="38" height="32" rx="10" stroke="currentColor" stroke-width="2.5"/><path d="m20 17 12 7-12 7V17Z" fill="currentColor"/></svg></span><span><span class="brand-kicker">OIO MEDIA</span><strong>Biblioteca</strong></span></a><span class="live-indicator"><i></i> ACERVO PESSOAL</span></header>
