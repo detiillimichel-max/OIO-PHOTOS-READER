@@ -4,209 +4,145 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10131a">
-  <meta name="description" content="Leitor independente de referências públicas e catálogo OIO Photos Reader">
+  <meta name="description" content="Sua biblioteca de filmes no OIO Photos Reader.">
   <title>OIO Photos Reader</title>
   <style>
-    :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#10131a;color:#f4f6fb}
-    *{box-sizing:border-box}body{margin:0;padding:20px;max-width:900px;margin-inline:auto}
-    h1{font-size:1.65rem;margin:.2rem 0}.muted{color:#b4bdcc;line-height:1.5}
-    .panel{background:#1b202a;border:1px solid #343c4a;border-radius:16px;padding:18px;margin:16px 0}
-    label{display:block;font-size:.92rem;margin:12px 0 6px}
-    input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #465064;background:#10131a;color:white;font:inherit}
-    textarea{min-height:145px;resize:vertical}button,.button{display:inline-block;padding:11px 15px;border:0;border-radius:10px;background:#8199ff;color:#081020;font-weight:700;margin:10px 8px 0 0;text-decoration:none;cursor:pointer}
-    button.secondary,.button.secondary{background:#30394a;color:#edf1ff;border:1px solid #56627a}
-    .status{padding:12px;border-radius:10px;background:#252d3a;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-    .item{background:#202734;border:1px solid #394457;border-radius:12px;padding:13px;min-width:0}
-    .item h3{margin:0 0 7px;font-size:1rem;overflow-wrap:anywhere}.item p{margin:5px 0;color:#b4bdcc;font-size:.88rem}
-    .media-card{padding:10px;overflow:hidden}.poster{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:9px;background:#151a23}
-    .poster-placeholder{display:grid;place-items:center;color:#aebce4;font-weight:800;letter-spacing:.12em;background:linear-gradient(145deg,#303b56,#151a23 70%)}
-    .media-details{padding:10px 3px 3px}.media-details h3{line-height:1.3;min-height:2.5em}.duration{font-variant-numeric:tabular-nums;color:#f4f6fb}
-    .pill{display:inline-block;border-radius:99px;padding:4px 9px;background:#263b35;color:#9be4c1;font-size:.75rem}
-    .small{font-size:.82rem}.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-    code{overflow-wrap:anywhere;color:#c4d0ff}a{color:#a9bdff;overflow-wrap:anywhere}
-    @media(max-width:520px){body{padding:14px}.panel{padding:14px}}
+    :root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#10131a;color:#f4f6fb}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#10131a}
+    .wrap{width:min(100% - 32px,960px);margin:0 auto;padding:28px 0 48px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#28334b;color:#b8c8ff;flex:none}
+    .brand-icon svg{width:23px;height:23px}
+    .eyebrow{margin:0 0 2px;color:#a9b7d7;font-size:.72rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+    h1{font-size:1.35rem;line-height:1.2;margin:0}
+    .open-album{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border-radius:12px;background:#8199ff;color:#091020;text-decoration:none;font-weight:750;white-space:nowrap}
+    .open-album svg{width:17px;height:17px}
+    .intro{margin:0 0 20px;color:#aeb8c9;font-size:.96rem;line-height:1.55}
+    .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+    h2{font-size:1.08rem;margin:0}
+    .count{color:#aebce4;background:#242e41;padding:6px 10px;border-radius:99px;font-size:.8rem;font-weight:700}
+    .catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .movie{overflow:hidden;border:1px solid #303b4e;border-radius:16px;background:#1b222e;min-width:0}
+    .art{height:112px;display:grid;place-items:center;background:linear-gradient(140deg,#303c56,#1b222e 78%);color:#b8c8ff}
+    .art svg{width:34px;height:34px;opacity:.9}
+    .details{padding:13px}
+    .details h3{font-size:.98rem;line-height:1.35;margin:0 0 8px;min-height:2.7em}
+    .meta{font-size:.83rem;color:#aeb8c9;margin:0 0 12px}
+    .duration{color:#f4f6fb;font-variant-numeric:tabular-nums}
+    .movie-link{display:inline-flex;align-items:center;gap:6px;color:#b7c8ff;text-decoration:none;font-size:.88rem;font-weight:650}
+    .movie-link svg{width:15px;height:15px}
+    .empty{padding:24px;border:1px dashed #3b465b;border-radius:14px;color:#aeb8c9;text-align:center;grid-column:1/-1}
+    footer{margin-top:22px;color:#7f8a9d;font-size:.78rem;line-height:1.5}
+    @media(min-width:700px){.wrap{padding-top:40px}.catalog{grid-template-columns:repeat(4,minmax(0,1fr))}.art{height:145px}.details{padding:15px}}
+    @media(max-width:390px){.wrap{width:min(100% - 24px,960px)}header{align-items:flex-start;flex-direction:column}.open-album{width:100%;justify-content:center}.catalog{gap:10px}.details{padding:11px}.details h3{font-size:.9rem}}
   </style>
 </head>
 <body>
-  <header>
-    <div class="pill">MOTOR INDEPENDENTE · V1</div>
-    <h1>OIO Photos Reader</h1>
-    <p class="muted">Registre álbuns, organize referências e importe metadados autorizados. O motor não baixa arquivos nem contorna autenticação.</p>
-  </header>
+  <main class="wrap">
+    <header>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>
+        </div>
+        <div><p class="eyebrow">OIO MEDIA</p><h1>Minha biblioteca</h1></div>
+      </div>
+      <a id="openAlbum" class="open-album" href="https://photos.app.goo.gl/jdNmRw5qLCMfMEfk7" target="_blank" rel="noopener noreferrer">
+        Abrir Google Fotos
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </a>
+    </header>
 
-  <section class="panel">
-    <h2>1. Fonte Google Fotos</h2>
-    <label for="albumUrl">Link compartilhado do álbum</label>
-    <input id="albumUrl" type="url" value="https://photos.app.goo.gl/jdNmRw5qLCMfMEfk7" autocomplete="url">
-    <div class="row">
-      <button id="registerSource" type="button">Registrar álbum no motor</button>
-      <a id="openAlbum" class="button secondary" href="https://photos.app.goo.gl/jdNmRw5qLCMfMEfk7" target="_blank" rel="noopener noreferrer">Abrir álbum</a>
-    </div>
-    <p id="sourceStatus" class="status" role="status">O link informado está pré-carregado. Registre-o para adicioná-lo à lista local.</p>
-    <p class="muted small">Limite técnico: o link público é guardado como referência. A API oficial Picker não converte esse link numa lista de fotos/vídeos. Para catalogar os itens, importe metadados que você tenha autorização para fornecer.</p>
-    <div id="sources" class="grid" aria-live="polite"></div>
-  </section>
+    <p class="intro">Filmes identificados no seu álbum. Escolha um título para abrir a biblioteca original no Google Fotos.</p>
 
-  <section class="panel">
-    <h2>2. Adicionar item ao catálogo</h2>
-    <p class="muted">Use quando tiver o link direto e os dados do conteúdo. O motor valida HTTPS, normaliza campos e evita duplicatas.</p>
-    <label for="itemTitle">Título</label><input id="itemTitle" type="text" maxlength="240" placeholder="Ex.: Viagem — vídeo 01">
-    <div class="grid">
-      <div><label for="itemType">Tipo</label><select id="itemType"><option value="photo">Foto</option><option value="video">Vídeo</option><option value="album">Álbum</option><option value="unknown">Outro</option></select></div>
-      <div><label for="itemUrl">Link original HTTPS</label><input id="itemUrl" type="url" placeholder="https://..."></div>
-    </div>
-    <label for="itemDescription">Descrição (opcional)</label><input id="itemDescription" type="text" maxlength="500" placeholder="Informações adicionais">
-    <button id="addItem" type="button">Adicionar ao catálogo</button>
-    <p id="itemStatus" class="status" role="status">Nenhum item adicionado nesta sessão.</p>
-  </section>
+    <section aria-labelledby="catalogTitle">
+      <div class="section-head">
+        <h2 id="catalogTitle">Filmes</h2>
+        <span id="itemCount" class="count">Carregando…</span>
+      </div>
+      <div id="catalog" class="catalog" aria-live="polite">
+        <div class="empty">Carregando sua biblioteca…</div>
+      </div>
+    </section>
 
-  <section class="panel">
-    <h2>3. Importar lote de metadados</h2>
-    <p class="muted">Cole um JSON com a estrutura <code>{"items":[...]}</code>. Cada item precisa de título e URL HTTPS. O conteúdo binário não é transferido.</p>
-    <label for="manifest">Manifesto JSON</label>
-    <textarea id="manifest" spellcheck="false" placeholder='{"items":[{"id":"item-001","title":"Vídeo 01","type":"video","url":"https://exemplo.org/video.mp4"}]}'></textarea>
-    <div class="row">
-      <button id="importManifest" type="button">Validar e importar lote</button>
-      <button id="clearManifest" class="secondary" type="button">Limpar</button>
-    </div>
-    <p id="importStatus" class="status" role="status">Aguardando manifesto.</p>
-  </section>
-
-  <section class="panel">
-    <div class="row" style="justify-content:space-between">
-      <h2>4. Catálogo do motor</h2>
-      <span id="itemCount" class="pill">0 itens</span>
-    </div>
-    <div id="catalogItems" class="grid"></div>
-    <div class="row">
-      <button id="exportCatalog" type="button">Exportar catálogo JSON</button>
-      <button id="exportManifest" class="secondary" type="button">Exportar manifesto de itens</button>
-    </div>
-    <p class="muted small">Os dados ficam neste navegador até serem exportados. O site estático não grava automaticamente no GitHub ou num servidor.</p>
-  </section>
-
-  <section class="panel">
-    <h2>5. Integração autorizada</h2>
-    <p class="muted">A integração Google Photos Picker permanece separada. Ela só lista itens selecionados explicitamente pelo titular numa sessão Picker. Tokens OAuth e URLs temporárias não são gravados no catálogo como links permanentes.</p>
-    <a href="https://developers.google.com/photos/picker" target="_blank" rel="noopener noreferrer">Documentação Google Photos Picker</a>
-  </section>
+    <footer>OIO Photos Reader · Os cards são referências ao álbum original. A reprodução e o acesso aos arquivos acontecem no Google Fotos.</footer>
+  </main>
 
   <script type="module">
-    import { validateSharedAlbumUrl } from "./js/photos-reader.js";
-    import { createAlbumSource, normalizeCatalogItem, importManifest, exportCatalog } from "./js/catalog-engine.js";
+    const CATALOG_URL = "./data/catalog.json";
+    const FALLBACK_ALBUM = "https://photos.app.goo.gl/jdNmRw5qLCMfMEfk7";
+    const catalog = document.getElementById("catalog");
+    const count = document.getElementById("itemCount");
+    const openAlbum = document.getElementById("openAlbum");
+    const filmIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m-4 6h4m10-6h4m-4 6h4"/></svg>';
+    const externalIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
 
-    const STORAGE_KEY = "oio-photos-reader-v1";
-    const DEFAULT_URL = "https://photos.app.goo.gl/jdNmRw5qLCMfMEfk7";
-    const $ = (id) => document.getElementById(id);
-    let state = { schemaVersion: 2, sources: [], items: [] };
-
-    async function loadState() {
-      try {
-        const response = await fetch("./data/catalog.json", { cache: "no-store" });
-        const catalog = response.ok ? await response.json() : { sources: [], items: [] };
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-        const savedSources = Array.isArray(saved?.sources) ? saved.sources : [];
-        const savedItems = Array.isArray(saved?.items) ? saved.items : [];
-        const sourceIds = new Set(catalog.sources.map((item) => item.id));
-        const itemIds = new Set(catalog.items.map((item) => item.id));
-        state = {
-          schemaVersion: 2,
-          sources: [...catalog.sources, ...savedSources.filter((item) => !sourceIds.has(item.id))],
-          items: [...catalog.items, ...savedItems.filter((item) => !itemIds.has(item.id))]
-        };
-      } catch { /* mantém catálogo vazio seguro se arquivo ou armazenamento falhar */ }
-      render();
-    }
-    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); render(); }
-    function setStatus(id, message) { $(id).textContent = message; }
-
-    function render() {
-      $("sources").replaceChildren();
-      for (const source of state.sources) {
-        const card = document.createElement("article"); card.className = "item";
-        const title = document.createElement("h3"); title.textContent = source.title;
-        const status = document.createElement("p"); status.textContent = "Referência registrada · leitura automática não confirmada";
-        const link = document.createElement("a"); link.href = source.url; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = "Abrir álbum";
-        card.append(title, status, link); $("sources").append(card);
+    function makeMovie(item, albumUrl) {
+      const card = document.createElement("article");
+      card.className = "movie";
+      const art = document.createElement("div");
+      art.className = "art";
+      if (item.thumbnailUrl && /^https:\/\//i.test(item.thumbnailUrl)) {
+        const image = document.createElement("img");
+        image.src = item.thumbnailUrl;
+        image.alt = "Capa de " + item.title;
+        image.loading = "lazy";
+        image.style.cssText = "width:100%;height:100%;object-fit:cover";
+        art.append(image);
+      } else {
+        art.innerHTML = filmIcon;
       }
-      $("catalogItems").replaceChildren();
-      for (const item of state.items) {
-        const card = document.createElement("article"); card.className = "item media-card";
-        if (item.thumbnailUrl) {
-          const image = document.createElement("img");
-          image.className = "poster";
-          image.src = item.thumbnailUrl;
-          image.alt = "Capa de " + item.title;
-          image.loading = "lazy";
-          card.append(image);
-        } else {
-          const placeholder = document.createElement("div");
-          placeholder.className = "poster poster-placeholder";
-          placeholder.textContent = item.type === "video" ? "▶ VÍDEO" : "OIO MEDIA";
-          placeholder.setAttribute("aria-hidden", "true");
-          card.append(placeholder);
-        }
-        const details = document.createElement("div"); details.className = "media-details";
-        const title = document.createElement("h3"); title.textContent = item.title;
-        const meta = document.createElement("p"); meta.textContent = item.type === "video" ? "Vídeo" : item.type;
-        if (item.duration) {
-          const duration = document.createElement("span"); duration.className = "duration";
-          duration.textContent = item.duration; meta.append(" · ", duration);
-        }
-        const link = document.createElement("a"); link.href = item.url; link.target = "_blank"; link.rel = "noopener noreferrer";
-        link.textContent = item.source === "google-photos-album-preview" ? "Abrir no Google Fotos" : "Abrir referência";
-        details.append(title, meta, link);
-        card.append(details); $("catalogItems").append(card);
+      const details = document.createElement("div");
+      details.className = "details";
+      const title = document.createElement("h3");
+      title.textContent = item.title || "Título não informado";
+      const meta = document.createElement("p");
+      meta.className = "meta";
+      meta.append("Filme");
+      if (item.duration) {
+        const duration = document.createElement("span");
+        duration.className = "duration";
+        duration.textContent = " · " + item.duration;
+        meta.append(duration);
       }
-      $("itemCount").textContent = state.items.length + (state.items.length === 1 ? " item" : " itens");
+      const link = document.createElement("a");
+      link.className = "movie-link";
+      link.href = albumUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.append("Abrir no Google Fotos ");
+      link.insertAdjacentHTML("beforeend", externalIcon);
+      details.append(title, meta, link);
+      card.append(art, details);
+      return card;
     }
 
-    $("openAlbum").href = DEFAULT_URL;
-    $("registerSource").addEventListener("click", () => {
-      const checked = validateSharedAlbumUrl($("albumUrl").value.trim());
-      if (!checked.valid) return setStatus("sourceStatus", checked.reason);
-      const source = createAlbumSource(checked.url);
-      const exists = state.sources.some((entry) => entry.url === source.url);
-      if (!exists) { state.sources.push(source); saveState(); }
-      setStatus("sourceStatus", exists ? "Este álbum já está registrado." : "Álbum registrado. A referência foi salva neste navegador; os itens ainda não foram enumerados.");
-      $("openAlbum").href = source.url;
-    });
-
-    $("addItem").addEventListener("click", () => {
+    async function init() {
       try {
-        const item = normalizeCatalogItem({
-          title: $("itemTitle").value,
-          type: $("itemType").value,
-          url: $("itemUrl").value,
-          description: $("itemDescription").value,
-          source: "manual"
-        });
-        const result = importManifest({ items: [item] }, state.items);
-        state.items = result.items; saveState();
-        setStatus("itemStatus", result.added ? "Item adicionado ao catálogo." : "Item já existia; nenhuma duplicata foi criada.");
-      } catch (error) { setStatus("itemStatus", error.message); }
-    });
-
-    $("importManifest").addEventListener("click", () => {
-      try {
-        const parsed = JSON.parse($("manifest").value);
-        const result = importManifest(parsed, state.items);
-        state.items = result.items; saveState();
-        setStatus("importStatus", result.added + " item(ns) importado(s); " + result.duplicates + " duplicata(s) ignorada(s).");
-      } catch (error) { setStatus("importStatus", "Importação não realizada: " + error.message); }
-    });
-    $("clearManifest").addEventListener("click", () => { $("manifest").value = ""; setStatus("importStatus", "Manifesto limpo."); });
-
-    function downloadJson(filename, data) {
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob); const anchor = document.createElement("a");
-      anchor.href = url; anchor.download = filename; anchor.click(); URL.revokeObjectURL(url);
+        const response = await fetch(CATALOG_URL, { cache: "no-store" });
+        if (!response.ok) throw new Error("Não foi possível carregar o catálogo.");
+        const data = await response.json();
+        const source = (data.sources || []).find((entry) => entry.provider === "google-photos");
+        const albumUrl = source?.url || FALLBACK_ALBUM;
+        openAlbum.href = albumUrl;
+        const items = (data.items || []).filter((item) => item && item.title);
+        count.textContent = items.length + (items.length === 1 ? " título" : " títulos");
+        catalog.replaceChildren();
+        if (!items.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty";
+          empty.textContent = "Nenhum título cadastrado ainda.";
+          catalog.append(empty);
+          return;
+        }
+        for (const item of items) catalog.append(makeMovie(item, albumUrl));
+      } catch (error) {
+        count.textContent = "Indisponível";
+        catalog.innerHTML = '<div class="empty">Não foi possível carregar o catálogo. Atualize a página para tentar novamente.</div>';
+      }
     }
-    $("exportCatalog").addEventListener("click", () => downloadJson("oio-photos-catalog.json", exportCatalog(state)));
-    $("exportManifest").addEventListener("click", () => downloadJson("oio-photos-items.json", { items: state.items }));
-
-    loadState();
+    init();
   </script>
 </body>
 </html>
